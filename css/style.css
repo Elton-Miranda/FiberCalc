@@ -1,51 +1,44 @@
-/* --- ESTILOS GERAIS --- */
-body { font-family: 'Roboto', sans-serif; background-color: #ECEFF1; margin: 0; display: flex; justify-content: center; }
-.app-container { width: 100%; max-width: 500px; background: white; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.1); position: relative; padding-bottom: 80px; }
+body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: #f0f2f5; margin: 0; display: flex; justify-content: center; }
+.app-container { width: 100%; max-width: 500px; background: white; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); padding-bottom: 50px; }
 
-/* HEADER */
-header { background: #4a148c; color: white; padding: 20px; text-align: center; border-bottom: 4px solid #FFC107; }
-h1 { margin: 0; font-size: 1.4rem; }
-.subtitle { font-size: 0.8rem; opacity: 0.8; }
+header { background: #4a148c; color: white; padding: 25px 20px; text-align: center; border-bottom: 5px solid #ffc107; }
+h1 { margin: 0; font-size: 1.6rem; letter-spacing: 1px; }
+.subtitle { font-size: 0.85rem; opacity: 0.9; margin-top: 5px; }
 
-/* NAVEGAÇÃO (ABAS) */
-.tabs { display: flex; background: #38006b; position: sticky; top:0; z-index: 100; }
-.tab-btn { flex: 1; padding: 15px; border: none; background: none; color: #b39ddb; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; }
-.tab-btn.active { color: white; border-bottom: 3px solid #FFC107; background: rgba(255,255,255,0.1); }
+.tabs { display: flex; background: #311b92; position: sticky; top: 0; z-index: 100; }
+.tab-btn { flex: 1; padding: 15px; border: none; background: none; color: #d1c4e9; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.tab-btn.active { color: white; border-bottom: 4px solid #ffc107; background: rgba(255,255,255,0.1); }
 
-/* CONTEÚDO DAS TELAS */
-.tab-content { display: none; padding: 20px; animation: fadeIn 0.3s; }
+.tab-content { display: none; padding: 20px; animation: fadeIn 0.4s; }
 .tab-content.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* INPUTS E CONTROLES */
+.grid-inputs { display: flex; gap: 12px; }
+.grid-inputs > div { flex: 1; }
+
 .control-group { margin-bottom: 15px; }
-label { display: block; font-size: 0.75rem; font-weight: bold; color: #546E7A; margin-bottom: 5px; text-transform: uppercase; }
+label { display: block; font-size: 0.7rem; font-weight: 800; color: #455a64; margin-bottom: 5px; text-transform: uppercase; }
 
-.input-box { display: flex; align-items: center; background: #f5f5f5; border: 1px solid #cfd8dc; border-radius: 8px; padding: 10px; }
-.input-box input, .input-box select { width: 100%; border: none; background: transparent; font-size: 1.2rem; font-weight: bold; color: #37474F; outline: none; }
+.input-box { display: flex; align-items: center; background: #fdfdfd; border: 2px solid #e0e0e0; border-radius: 8px; padding: 8px 12px; transition: 0.2s; }
+.input-box:focus-within { border-color: #4a148c; }
+.input-box input, .input-box select { width: 100%; border: none; background: transparent; font-size: 1.1rem; font-weight: bold; color: #263238; outline: none; }
 
-/* BOTÕES */
-.btn-action { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 1rem; transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-.btn-calc { background: #4CAF50; color: white; }
-.btn-calc:active { background: #388E3C; transform: scale(0.98); }
+.btn-action { width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 1rem; transition: 0.2s; }
+.btn-calc { background: #2e7d32; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.btn-calc:active { transform: scale(0.98); }
+.btn-help { background: #fff8e1; color: #ff8f00; border: 1px solid #ffe082; margin-bottom: 15px; }
 
-.btn-help { background: #FFC107; color: #37474F; margin-bottom: 15px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.btn-help:hover { background: #FFD54F; }
+.help-box { background: #e3f2fd; padding: 12px; border-radius: 8px; border-left: 5px solid #2196f3; margin-bottom: 20px; font-size: 0.85rem; color: #1565c0; display: none; line-height: 1.4; }
 
-.splitter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #FAFAFA; padding: 8px; border-radius: 6px; border: 1px solid #eee; }
-.cx-num { background: #4a148c; color: white; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem; font-weight: bold; }
-.splitter-select { flex: 1; padding: 5px; border-radius: 4px; border: 1px solid #ccc; background: white; font-weight: bold; color: #37474F; }
+.splitter-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; background: #fafafa; padding: 10px; border-radius: 8px; border: 1px solid #f0f0f0; }
+.cx-num { background: #4a148c; color: white; min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.85rem; font-weight: bold; }
 
-/* RESULTADOS (CARDS) */
-.card { background: white; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e0e0e0; border-left: 5px solid #ccc; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-.card-row { display: flex; justify-content: space-between; align-items: center; }
-.res-value { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.5px; }
-.res-label { font-size: 0.7rem; color: #90A4AE; font-weight: bold; }
+.card { background: white; border-radius: 10px; margin-bottom: 12px; border-left: 6px solid #ccc; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.res-value { font-size: 1.5rem; font-weight: 800; }
+.res-label { font-size: 0.65rem; color: #78909c; font-weight: bold; text-transform: uppercase; }
 
-/* CORES STATUS */
-.status-ok { border-left-color: #43A047; color: #2E7D32; }
-.status-warn { border-left-color: #FB8C00; color: #E65100; }
-.status-bad { border-left-color: #D32F2F; color: #C62828; }
+.status-ok { border-left-color: #4caf50; }
+.status-warn { border-left-color: #ff9800; }
+.status-bad { border-left-color: #f44336; }
 
-/* MODAL DE AJUDA */
-.help-box { background: #FFF8E1; padding: 12px; border-radius: 8px; border-left: 4px solid #FFC107; margin-bottom: 15px; font-size: 0.85rem; color: #5D4037; display: none; line-height: 1.4; }
+.color-tag { font-size: 0.65rem; padding: 2px 8px; border-radius: 10px; color: white; font-weight: bold; margin-left: 8px; }

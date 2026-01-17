@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FiberCalc</title>
+    <title>FiberCalc Pro</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,40 +11,39 @@
 <div class="app-container">
     <header>
         <h1>FiberCalc Pro</h1>
-        <div class="subtitle">Calculadora de Rede </div>
+        <div class="subtitle">Cálculo de Potência e Viabilidade de Rede</div>
     </header>
 
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('field')">CAMPO (Rápido)</button>
-        <button class="tab-btn" onclick="switchTab('expert')">PROJETO (Expert)</button>
+        <button class="tab-btn active" onclick="switchTab(this, 'field')">CAMPO (Rápido)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'expert')">PROJETO (Expert)</button>
     </div>
 
     <div id="tab-field" class="tab-content active">
         <div class="help-box" style="display:block">
-            <strong>Modo Rápido (8 Caixas):</strong> Padrão de mercado (1:2 + 1:8). Calibrado para redes conectorizadas.
+            <strong>Topologia Padrão (8 CX):</strong> 3x Verde, Amarela, Branca, Azul, Vermelha e Violeta.
         </div>
         <div class="control-group">
-            <label>Potência Entrada (Backbone)</label>
+            <label>Potência de Entrada (dBm)</label>
             <div class="input-box">
                 <input type="number" id="fieldPower" value="3.00" step="0.10">
                 <span>dBm</span>
             </div>
         </div>
         <div class="control-group">
-            <label>Distância Média (Metros)</label>
+            <label>Distância Média entre Caixas (Metros)</label>
             <div class="input-box">
                 <input type="number" id="fieldDist" value="200" step="50">
                 <span>m</span>
             </div>
         </div>
-        <button class="btn-action btn-calc" onclick="calcularCampo()">CALCULAR AGORA</button>
-        <div id="res-field" style="margin-top:20px"></div>
+        <button class="btn-action btn-calc" onclick="calcularCampo()">SIMULAR REDE DE CAMPO</button>
+        <div id="res-field" class="results-container"></div>
     </div>
 
     <div id="tab-expert" class="tab-content">
-        
-        <div style="display:flex; gap:10px;">
-            <div class="control-group" style="flex:1">
+        <div class="grid-inputs">
+            <div class="control-group">
                 <label>Nº de Caixas</label>
                 <div class="input-box">
                     <select id="expertSize" onchange="gerarInputsExpert()">
@@ -54,26 +53,26 @@
                     </select>
                 </div>
             </div>
-            <div class="control-group" style="flex:1">
+            <div class="control-group">
                 <label>Conexão</label>
                 <div class="input-box">
                     <select id="expertConn">
-                        <option value="conector">Conector (Mecânico)</option>
-                        <option value="fusao">Fusão (Máquina)</option>
+                        <option value="conector">Conector</option>
+                        <option value="fusao">Fusão</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <div style="display:flex; gap:10px;">
-            <div class="control-group" style="flex:1">
-                <label>Potência (dBm)</label>
+        <div class="grid-inputs">
+            <div class="control-group">
+                <label>Sinal In (dBm)</label>
                 <div class="input-box">
                     <input type="number" id="expertPower" value="3.00" step="0.10">
                 </div>
             </div>
-            <div class="control-group" style="flex:1">
-                <label>Distância (m)</label>
+            <div class="control-group">
+                <label>Vão (m)</label>
                 <div class="input-box">
                     <input type="number" id="expertDist" value="200" step="50">
                 </div>
@@ -81,21 +80,20 @@
         </div>
 
         <button class="btn-action btn-help" onclick="aplicarSugestao()">
-            <span>💡</span> Preencher com Padrão de Mercado
+            <span>💡</span> Aplicar Padrão Cromático (8cx)
         </button>
         
         <div id="help-text" class="help-box"></div>
 
-        <label style="margin-top:15px">Topologia (Splitter de Linha)</label>
+        <label>Topologia (Splitters de Linha)</label>
         <div id="expert-splitters-list"></div>
 
-        <button class="btn-action btn-calc" onclick="calcularExpert()">SIMULAR REDE</button>
-        <div id="res-expert" style="margin-top:20px"></div>
+        <button class="btn-action btn-calc" onclick="calcularExpert()">SIMULAR PROJETO</button>
+        <div id="res-expert" class="results-container"></div>
     </div>
 
 </div>
 
 <script src="js/script.js"></script>
-
 </body>
 </html>
